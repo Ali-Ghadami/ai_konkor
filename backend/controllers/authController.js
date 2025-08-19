@@ -16,6 +16,9 @@ const register = async (req, res) => {
       password,
       address,
       school_name,
+      rank_quota,
+      country_rank,
+      type,
     } = req.body;
 
     // Check if user already exists
@@ -38,6 +41,9 @@ const register = async (req, res) => {
       grade_level,
       field_of_study,
       quota,
+      type,
+      rank_quota,
+      country_rank,
       phone_number,
       password_hash,
       address,
@@ -59,6 +65,13 @@ const register = async (req, res) => {
         first_name: newUser.first_name,
         last_name: newUser.last_name,
         phone_number: newUser.phone_number,
+        birth_year: user.birth_year,
+        grade_level: user.grade_level,
+        field_of_study: user.field_of_study,
+        quota: user.quota,
+        type: user.type,
+        rank_quota: user.rank_quota,
+        country_rank: user.country_rank,
       },
     });
   } catch (error) {
@@ -100,6 +113,13 @@ const login = async (req, res) => {
         first_name: user.first_name,
         last_name: user.last_name,
         phone_number: user.phone_number,
+        birth_year: user.birth_year,
+        grade_level: user.grade_level,
+        field_of_study: user.field_of_study,
+        quota: user.quota,
+        type: user.type,
+        rank_quota: user.rank_quota,
+        country_rank: user.country_rank,
       },
     });
   } catch (error) {

@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { register } = require("../controllers/authController");
 
 const userSchema = new mongoose.Schema({
   first_name: {
@@ -18,7 +19,7 @@ const userSchema = new mongoose.Schema({
   grade_level: {
     type: String,
     required: true,
-    enum: ["هفتم", "هشتم", "نهم", "دهم", "یازدهم", "دوازدهم"],
+    enum: ["هفتم", "هشتم", "نهم", "دهم", "یازدهم", "دوازدهم", "پشت کنکوری"],
   },
   field_of_study: {
     type: String,
@@ -29,6 +30,28 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     enum: ["منطقه 1", "منطقه 2", "منطقه 3"],
+  },
+  type: {
+    type: String,
+    require: true,
+    enum: [
+      "آزاد",
+      "مناطق",
+      "ایثارگران 25 درصد",
+      "ایثارگران 5 درصد",
+      "رزمندگان",
+      "خانواده شهدا",
+      "بهیاران",
+      "مناطق سیل زده",
+    ],
+  },
+  rank_quota: {
+    type: Number,
+    required: true,
+  },
+  country_rank: {
+    type: Number,
+    required: true,
   },
   phone_number: {
     type: String,

@@ -85,7 +85,6 @@ const analyzeRank = async (req, res) => {
     });
 
     const aiResult = response.data;
-    console.log("AI API Response:", aiResult);
 
     // ذخیره نتیجه در دیتابیس
     const analysis = new AiAnalysis({

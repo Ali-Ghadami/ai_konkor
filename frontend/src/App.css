@@ -1,0 +1,10 @@
+/* App.css - Main application styles */
+
+.App {
+  text-align: center;
+}
+
+/* Additional custom styles can be added here */
+.bg-background {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
