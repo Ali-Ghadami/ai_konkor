@@ -27,6 +27,14 @@ const UserMenu = ({ isOpen, onClose, onNavigate }) => {
 
       <div className="py-2">
         <button
+          onClick={() => handleNavigation("team-intro")}
+          className="w-full px-4 py-3 text-right text-white transition-all duration-200 hover:bg-white/10 backdrop-blur-sm"
+        >
+          <span className="ml-3 text-lg">🏆</span>
+          معرفی تیم
+        </button>
+
+        <button
           onClick={() => handleNavigation("main")}
           className="w-full px-4 py-3 text-right text-white transition-all duration-200 hover:bg-white/10 backdrop-blur-sm"
         >

@@ -7,13 +7,21 @@ import PersonalityTest from "./PersonalityTest";
 import UserProfile from "./UserProfile";
 import AnalysisHistory from "./AnalysisHistory";
 import MainContent from "./MainContent";
+import TeamIntroduction from "./TeamIntroduction";
 
 const Header = () => {
   const { user, isAuthenticated } = useContext(AuthContext);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const [currentPage, setCurrentPage] = useState("main");
+  const [currentPage, setCurrentPage] = useState("team-intro");
+
+  // After successful login, navigate to main content
+  useEffect(() => {
+    if (isAuthenticated && currentPage === "team-intro") {
+      setCurrentPage("main");
+    }
+  }, [isAuthenticated, currentPage]);
 
   // Close user menu when clicking outside
   useEffect(() => {
@@ -34,10 +42,18 @@ const Header = () => {
   };
 
   const handleBackToMain = () => {
-    setCurrentPage("main");
+    if (isAuthenticated) {
+      setCurrentPage("main");
+    } else {
+      setCurrentPage("team-intro");
+    }
   };
 
   // Show different pages based on currentPage
+  if (currentPage === "team-intro") {
+    return <TeamIntroduction onNavigate={handleNavigation} />;
+  }
+
   if (currentPage === "personality") {
     return <PersonalityTest onBack={handleBackToMain} />;
   }

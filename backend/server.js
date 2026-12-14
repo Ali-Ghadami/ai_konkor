@@ -23,8 +23,11 @@ app.use(
     origin:
       process.env.NODE_ENV === "production"
         ? "https://your-frontend-domain.com"
-        : "http://localhost:3000",
+        : ["http://localhost:3000", "http://127.0.0.1:3000"],
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+    optionsSuccessStatus: 200,
   })
 );
 
@@ -50,12 +53,14 @@ const authRoutes = require("./routes/authRoutes");
 const personalityRoutes = require("./routes/personalityRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const userPreferencesRoutes = require("./routes/userPreferencesRoutes");
 
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/personality", personalityRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/user-preferences", userPreferencesRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
